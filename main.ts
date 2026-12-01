@@ -12,6 +12,11 @@ const LINE =
 
 // The harness runs this file with Node 22 and reads /output/entry.txt.
 // MAKEFUN_OUTPUT_DIR lets me test the same file locally without touching /output.
+// The scorer only accepts 1-240 chars; fail loudly instead of writing a bad entry.
+if ([...LINE].length < 1 || [...LINE].length > 240) {
+  throw new Error(`entry is ${[...LINE].length} chars, outside the 1-240 gate`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
